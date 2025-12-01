@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :root {
+    /* Default (light) theme */
+    --page-bg: #f3f4f6; /* gray-100 */
+    --nav-bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f3f4f6;
+    --primary: #0b1b3b; /* navy */
+    --primary-from: #0b1b3b;
+    --primary-to: #102a6b;
+    --primary-foreground: #ffffff;
+    --accent: #ff7a1a;
+    --text-main: #111827; /* gray-900 */
+    --text-muted: #6b7280; /* gray-500 */
+    --border-subtle: #e5e7eb;
+    --card-title: #0f172a; /* slate-900 */
+    --card-text: #374151; /* gray-700 */
+  }
+
+  html[data-theme='dark'] {
+    /* Dim / dark theme */
+    --page-bg: #050816;
+    --nav-bg: #050816;
+    --surface: #0b1220;
+    --surface-alt: #050816;
+    --primary: #0b1b3b;
+    --primary-from: #0b1b3b;
+    --primary-to: #020617;
+    --primary-foreground: #e5e7eb;
+    --accent: #f97316;
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --border-subtle: #1f2933;
+    --card-title: #f9fafb; /* almost white */
+    --card-text: #e5e7eb;
+  }
+
+  body {
+    @apply font-sans;
+    background-color: var(--page-bg);
+    color: var(--text-main);
+  }
+}
