@@ -9,7 +9,7 @@ interface WhyUsProps {
 const WhyUs = ({ lang }: WhyUsProps) => {
   const content = {
     tr: {
-      title: "Neden Lodara Nakliyat?",
+      title: "Neden Mesut Akbaba Nakliyat?",
       subtitle: "Güvenilir ve profesyonel hizmetin adresi",
       points: [
         "500+ Mutlu Müşteri",
@@ -27,7 +27,7 @@ const WhyUs = ({ lang }: WhyUsProps) => {
       ],
     },
     en: {
-      title: "Why Lodara Nakliyat?",
+      title: "Why Mesut Akbaba Nakliyat?",
       subtitle: "The address of reliable and professional service",
       points: [
         "500+ Happy Customers",

@@ -69,7 +69,7 @@ const Navigation = ({ lang, setLang }: NavigationProps) => {
               href="#hero"
               className="text-2xl font-bold text-[color:var(--text-main)]"
             >
-              Lodara Nakliyat
+              Mesut Akbaba Nakliyat
             </a>
           </div>
 

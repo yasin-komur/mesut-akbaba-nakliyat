@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
 interface TestimonialsProps {
@@ -10,60 +11,48 @@ const Testimonials = ({ lang }: TestimonialsProps) => {
   const content = {
     tr: {
       title: "Müşteri Yorumları",
-      subtitle: "Müşterilerimiz ne diyor?",
+      subtitle: "Google üzerinden gelen gerçek geri bildirimler",
       testimonials: [
         {
-          name: "Ahmet Yılmaz",
+          name: "Rabia Önal",
           feedback:
-            "Çok profesyonel bir ekip. Eşyalarımız hiç zarar görmedi ve zamanında teslim edildi. Kesinlikle tavsiye ederim.",
+            "Çok düzenli ve hızlı çalıştılar, hiçbir eşyam zarar görmedi. Teşekkürler.",
           rating: 5,
         },
         {
-          name: "Ayşe Demir",
+          name: "Sedat Koca",
           feedback:
-            "Ankara'dan İstanbul'a taşınmamızı sorunsuz bir şekilde tamamladılar. İletişimleri çok iyiydi ve her zaman ulaşılabilirdiler.",
+            "Gayet dürüst ve temiz çalışan bir esnaf, tavsiye ederim.",
           rating: 5,
         },
         {
-          name: "Mehmet Kaya",
+          name: "Erol Yalçın",
           feedback:
-            "Uygun fiyat ve kaliteli hizmet. Ekip çok nazik ve dikkatliydi. Tekrar taşınacak olsam yine onları tercih ederim.",
-          rating: 5,
-        },
-        {
-          name: "Zeynep Çelik",
-          feedback:
-            "Ofis taşıma işimiz için hizmet aldık. İşlerimiz hiç aksamadı ve her şey planlandığı gibi gerçekleşti. Teşekkürler!",
+            "Benim için en önemli şey verilen sözün zamanında tutulması ve işin en temiz, en düzgün şekilde yapılmasıdır. Bu şekilde çalışan kardeşlerimize canı gönülden teşekkür ederim.",
           rating: 5,
         },
       ],
     },
     en: {
       title: "Customer Reviews",
-      subtitle: "What our customers say?",
+      subtitle: "Real feedback from our Google Business profile",
       testimonials: [
         {
-          name: "Ahmet Yılmaz",
+          name: "Rabia Önal",
           feedback:
-            "A very professional team. Our belongings arrived without any damage and were delivered on time. Highly recommended.",
+            "They worked in a very organized and fast way, none of my belongings were damaged. Thank you.",
           rating: 5,
         },
         {
-          name: "Ayşe Demir",
+          name: "Sedat Koca",
           feedback:
-            "They completed our move from Ankara to Istanbul without any problems. Their communication was excellent and they were always reachable.",
+            "A very honest and clean-working company, I recommend them.",
           rating: 5,
         },
         {
-          name: "Mehmet Kaya",
+          name: "Erol Yalçın",
           feedback:
-            "Affordable price and quality service. The team was very polite and careful. I would choose them again if I were to move.",
-          rating: 5,
-        },
-        {
-          name: "Zeynep Çelik",
-          feedback:
-            "We used their service for our office move. Our work didn't stop and everything happened as planned. Thanks!",
+            "For me the most important thing is keeping promises on time and doing the job in the cleanest and most proper way. I sincerely thank this team for working exactly like that.",
           rating: 5,
         },
       ],
@@ -71,6 +60,44 @@ const Testimonials = ({ lang }: TestimonialsProps) => {
   };
 
   const current = content[lang];
+
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollByAmount = useCallback((direction: "left" | "right") => {
+    if (!scrollRef.current) return;
+    const container = scrollRef.current;
+    // On mobile: scroll by 1 card width, on desktop: scroll by 2 card widths
+    const isMobile = window.innerWidth < 768;
+    const cardsToShow = isMobile ? 1 : 2;
+    const cardWidth = container.clientWidth / cardsToShow;
+    const scrollAmount =
+      direction === "left"
+        ? -cardWidth * cardsToShow
+        : cardWidth * cardsToShow;
+    container.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  }, []);
+
+  useEffect(() => {
+    const length = current.testimonials.length;
+    if (length <= 1 || !scrollRef.current) return;
+
+    const container = scrollRef.current;
+
+    const id = setInterval(() => {
+      if (!container) return;
+
+      const maxScroll = container.scrollWidth - container.clientWidth;
+
+      // If we're at (or very close to) the end, smoothly go back to the start
+      if (container.scrollLeft >= maxScroll - 5) {
+        container.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        scrollByAmount("right");
+      }
+    }, 4000);
+
+    return () => clearInterval(id);
+  }, [current.testimonials.length, scrollByAmount]);
 
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, i) => (
@@ -92,7 +119,7 @@ const Testimonials = ({ lang }: TestimonialsProps) => {
       id="testimonials"
       className="py-20 bg-[color:var(--surface-alt)]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -108,27 +135,55 @@ const Testimonials = ({ lang }: TestimonialsProps) => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {current.testimonials.map((testimonial, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow bg-[color:var(--surface)]"
+        <div className="relative">
+          <div
+            ref={scrollRef}
+            className="flex gap-4 md:gap-6 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory"
+          >
+            {current.testimonials.map((testimonial, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="snap-center w-full md:w-[calc(50%-12px)] flex-shrink-0 rounded-xl p-6 shadow-md bg-[color:var(--surface)] border border-[color:var(--border-subtle)]/70"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <div className="font-semibold text-[color:var(--primary)]">
+                    {testimonial.name}
+                  </div>
+                  <div className="flex items-center">
+                    {renderStars(testimonial.rating)}
+                  </div>
+                </div>
+                <p className="text-sm text-[color:var(--text-muted)] mb-1">
+                  Google Yorumu
+                </p>
+                <p className="leading-relaxed text-[color:var(--text-main)]">
+                  “{testimonial.feedback}”
+                </p>
+              </motion.div>
+            ))}
+          </div>
+          <div className="mt-4 flex justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollByAmount("left")}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[color:var(--surface)] text-[color:var(--primary)] shadow-md border border-[color:var(--border-subtle)]/80 hover:bg-[color:var(--surface-alt)] transition-colors"
+              aria-label="Önceki yorumlar"
             >
-              <div className="flex items-center mb-4">
-                {renderStars(testimonial.rating)}
-              </div>
-              <p className="mb-4 leading-relaxed text-[color:var(--text-main)]">
-                "{testimonial.feedback}"
-              </p>
-              <div className="font-semibold text-[color:var(--primary)]">
-                {testimonial.name}
-              </div>
-            </motion.div>
-          ))}
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByAmount("right")}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[color:var(--surface)] text-[color:var(--primary)] shadow-md border border-[color:var(--border-subtle)]/80 hover:bg-[color:var(--surface-alt)] transition-colors"
+              aria-label="Sonraki yorumlar"
+            >
+              ›
+            </button>
+          </div>
         </div>
       </div>
     </section>

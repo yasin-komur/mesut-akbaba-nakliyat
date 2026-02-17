@@ -9,7 +9,7 @@ interface FooterProps {
 const Footer = ({ lang }: FooterProps) => {
   const content = {
     tr: {
-      company: "Lodara Nakliyat",
+      company: "Mesut Akbaba Nakliyat",
       slogan: "Ankara'dan Türkiye'nin her yerine güvenli taşımacılık",
       quickLinks: "Hızlı Bağlantılar",
       contact: "İletişim",
@@ -27,7 +27,7 @@ const Footer = ({ lang }: FooterProps) => {
       ],
     },
     en: {
-      company: "Lodara Nakliyat",
+      company: "Mesut Akbaba Nakliyat",
       slogan: "Safe transportation from Ankara to all of Turkey",
       quickLinks: "Quick Links",
       contact: "Contact",
@@ -102,19 +102,19 @@ const Footer = ({ lang }: FooterProps) => {
             <ul className="space-y-2 text-gray-300">
               <li>{current.address}</li>
               <li>
-                <a href="tel:+905551234567" className="hover:text-accent transition-colors">
-                  {current.phone}: +90 555 123 45 67
+                <a href="tel:+905352962422" className="hover:text-accent transition-colors">
+                  {current.phone}: +90 535 296 24 22
                 </a>
               </li>
               <li>
-                <a href="mailto:info@lodaratasimacilik.com" className="hover:text-accent transition-colors">
-                  {current.email}: info@lodaratasimacilik.com
+                <a href="mailto:info@mesutakbabanakliyat.com" className="hover:text-accent transition-colors">
+                  {current.email}: info@mesutakbabanakliyat.com
                 </a>
               </li>
             </ul>
             <div className="mt-4">
               <a
-                href="https://wa.me/905551234567"
+                href="https://wa.me/905352962422"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center text-green-400 hover:text-green-300 transition-colors"

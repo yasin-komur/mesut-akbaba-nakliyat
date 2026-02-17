@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 interface GalleryProps {
   lang: "tr" | "en";
@@ -20,14 +21,32 @@ const Gallery = ({ lang }: GalleryProps) => {
 
   const current = content[lang];
 
-  // Placeholder images - in production, replace with actual images
-  const imageColors = [
-    "from-navy/80 to-navy/60",
-    "from-accent/80 to-accent/60",
-    "from-gray-400 to-gray-500",
-    "from-blue-600 to-blue-400",
-    "from-orange-500 to-orange-300",
-    "from-teal-500 to-teal-300",
+  // Gallery images - numbered photos 1-6
+  const galleryImages = [
+    {
+      src: "/1.jpeg",
+      alt: lang === "tr" ? "Mesut Akbaba Nakliyat çalışmalarımızdan - 1" : "Mesut Akbaba Nakliyat work - 1",
+    },
+    {
+      src: "/2.jpeg",
+      alt: lang === "tr" ? "Mesut Akbaba Nakliyat çalışmalarımızdan - 2" : "Mesut Akbaba Nakliyat work - 2",
+    },
+    {
+      src: "/3.jpeg",
+      alt: lang === "tr" ? "Mesut Akbaba Nakliyat çalışmalarımızdan - 3" : "Mesut Akbaba Nakliyat work - 3",
+    },
+    {
+      src: "/4.jpeg",
+      alt: lang === "tr" ? "Mesut Akbaba Nakliyat çalışmalarımızdan - 4" : "Mesut Akbaba Nakliyat work - 4",
+    },
+    {
+      src: "/5.jpeg",
+      alt: lang === "tr" ? "Mesut Akbaba Nakliyat çalışmalarımızdan - 5" : "Mesut Akbaba Nakliyat work - 5",
+    },
+    {
+      src: "/1.jpeg",
+      alt: lang === "tr" ? "Mesut Akbaba Nakliyat çalışmalarımızdan - 6" : "Mesut Akbaba Nakliyat work - 6",
+    },
   ];
 
   return (
@@ -49,28 +68,22 @@ const Gallery = ({ lang }: GalleryProps) => {
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {imageColors.map((color, index) => (
+          {galleryImages.map((image, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`relative aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow bg-gradient-to-br ${color} flex items-center justify-center`}
+              className="relative aspect-square rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow"
             >
-              <svg
-                className="w-24 h-24 text-white/40"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
             </motion.div>
           ))}
         </div>

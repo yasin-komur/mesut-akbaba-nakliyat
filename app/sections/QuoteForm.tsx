@@ -204,7 +204,7 @@ const QuoteForm = ({ lang }: QuoteFormProps) => {
                   className={`w-full px-4 py-3 rounded-lg bg-white/10 border ${
                     errors.phone ? "border-red-500" : "border-white/20"
                   } text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-accent`}
-                  placeholder="05XX XXX XX XX"
+                  placeholder="0535 296 24 22"
                 />
                 {errors.phone && (
                   <p className="mt-1 text-sm text-red-300">{errors.phone}</p>
